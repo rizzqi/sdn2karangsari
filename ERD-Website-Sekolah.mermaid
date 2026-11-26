@@ -1,0 +1,255 @@
+erDiagram
+    USERS ||--o{ ARTICLES : "menulis"
+    USERS ||--o{ TEACHERS : "terhubung ke akun"
+    CATEGORIES ||--o{ ARTICLES : "mengelompokkan"
+    CATEGORIES ||--o{ GALLERIES : "mengelompokkan"
+    GALLERIES ||--o{ GALLERY_PHOTOS : "berisi"
+
+    PPDB_WAVES ||--o{ PPDB_REGISTRATIONS : "periode gelombang"
+    ACADEMIC_PROGRAMS ||--o{ PPDB_REGISTRATIONS : "pilihan program 1"
+    ACADEMIC_PROGRAMS ||--o{ PPDB_REGISTRATIONS : "pilihan program 2"
+    PPDB_REGISTRATIONS ||--o{ PPDB_DOCUMENTS : "melampirkan"
+    PPDB_DOCUMENT_TYPES ||--o{ PPDB_DOCUMENTS : "jenis dari"
+    PPDB_REGISTRATIONS ||--o{ PPDB_PAYMENTS : "membayar"
+    PPDB_REGISTRATIONS ||--o{ PPDB_SCHEDULES : "dijadwalkan"
+    PPDB_REGISTRATIONS ||--o{ PPDB_STATUS_LOGS : "riwayat status"
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        enum role "super_admin, admin, editor"
+        string phone
+        string avatar
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CATEGORIES {
+        bigint id PK
+        string name
+        string slug UK
+        enum type "berita, galeri"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    ARTICLES {
+        bigint id PK
+        bigint user_id FK
+        bigint category_id FK
+        string title
+        string slug UK
+        string thumbnail
+        text content
+        boolean is_published
+        datetime published_at
+        integer views
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    GALLERIES {
+        bigint id PK
+        bigint category_id FK
+        string title
+        string cover_image
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    GALLERY_PHOTOS {
+        bigint id PK
+        bigint gallery_id FK
+        string image_path
+        string caption
+        integer sort_order
+        timestamp created_at
+    }
+
+    TEACHERS {
+        bigint id PK
+        bigint user_id FK "nullable"
+        string name
+        string nip UK
+        string position
+        string subject
+        string photo
+        text bio
+        boolean is_active
+        integer sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    ACADEMIC_PROGRAMS {
+        bigint id PK
+        string name
+        string slug UK
+        text description
+        string icon
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    FACILITIES {
+        bigint id PK
+        string name
+        text description
+        string image
+        integer sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    ANNOUNCEMENTS {
+        bigint id PK
+        string title
+        text content
+        string attachment_file
+        datetime published_at
+        datetime expired_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PAGES {
+        bigint id PK
+        string title
+        string slug UK
+        longtext content
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PPDB_WAVES {
+        bigint id PK
+        string name "cth: Gelombang 1 2026/2027"
+        boolean is_active
+        integer quota_total
+        decimal registration_fee
+        date start_date
+        date end_date
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PPDB_DOCUMENT_TYPES {
+        bigint id PK
+        string name "cth: Kartu Keluarga"
+        boolean is_required
+        string allowed_formats "pdf,jpg,png"
+        integer max_size_kb
+        integer sort_order
+    }
+
+    PPDB_REGISTRATIONS {
+        bigint id PK
+        string registration_number UK
+        bigint ppdb_wave_id FK
+        bigint program_choice_1_id FK
+        bigint program_choice_2_id FK "nullable"
+        string full_name
+        string nik UK
+        string nisn
+        string birth_place
+        date birth_date
+        enum gender "L, P"
+        string religion
+        text address
+        string phone
+        string email
+        string password
+        string child_order "anak ke-"
+        string father_name
+        string father_job
+        string mother_name
+        string mother_job
+        string parent_income
+        string previous_school
+        string previous_school_npsn
+        integer graduation_year
+        string photo_path
+        enum status "draft, submitted, payment_pending, payment_verified, document_review, document_revision, scheduled_test, passed_test, failed_test, accepted, rejected"
+        text admin_note
+        timestamp submitted_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PPDB_DOCUMENTS {
+        bigint id PK
+        bigint registration_id FK
+        bigint document_type_id FK
+        string file_path
+        enum verification_status "pending, approved, rejected"
+        text reject_reason
+        timestamp uploaded_at
+    }
+
+    PPDB_PAYMENTS {
+        bigint id PK
+        bigint registration_id FK
+        decimal amount
+        enum method "transfer_manual, virtual_account, qris"
+        string proof_path "nullable, utk transfer manual"
+        string gateway_transaction_id "nullable"
+        enum status "pending, paid, failed, expired"
+        timestamp paid_at
+        timestamp created_at
+    }
+
+    PPDB_SCHEDULES {
+        bigint id PK
+        bigint registration_id FK
+        enum type "tes_tulis, wawancara, tes_lainnya"
+        datetime schedule_at
+        string location
+        text notes
+        timestamp created_at
+    }
+
+    PPDB_STATUS_LOGS {
+        bigint id PK
+        bigint registration_id FK
+        bigint changed_by_user_id FK "nullable, system jika otomatis"
+        string from_status
+        string to_status
+        text note
+        timestamp created_at
+    }
+
+    CONTACT_MESSAGES {
+        bigint id PK
+        string name
+        string email
+        string subject
+        text message
+        boolean is_read
+        timestamp created_at
+    }
+
+    SCHOOL_PROFILE {
+        bigint id PK
+        string name
+        string npsn
+        text address
+        string phone
+        string email
+        string logo
+        text vision
+        text mission
+        longtext history
+        string principal_name
+        string accreditation
+        timestamp updated_at
+    }
+
+    SETTINGS {
+        bigint id PK
+        string key UK
+        text value
+    }
