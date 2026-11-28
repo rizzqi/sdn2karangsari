@@ -10,28 +10,19 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Super Admin',
-            'email' => 'superadmin@sdn2karangsari.sch.id',
-            'password' => Hash::make('password'),
-            'role' => 'super_admin',
-            'is_active' => true,
-        ]);
+        $name = env('ADMIN_NAME', 'Admin SDN 2 Karangsari');
+        $email = mb_strtolower(trim((string) env('ADMIN_EMAIL', 'admin@sdn2karangsari.sch.id')));
+        $password = (string) env('ADMIN_PASSWORD', 'password');
 
-        User::create([
-            'name' => 'Admin Operator',
-            'email' => 'admin@sdn2karangsari.sch.id',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-            'is_active' => true,
-        ]);
-
-        User::create([
-            'name' => 'Editor Berita',
-            'email' => 'editor@sdn2karangsari.sch.id',
-            'password' => Hash::make('password'),
-            'role' => 'editor',
-            'is_active' => true,
-        ]);
+        User::updateOrCreate(
+            ['email' => $email],
+            [
+                'name' => $name,
+                'password' => Hash::make($password),
+                'role' => 'super_admin',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }

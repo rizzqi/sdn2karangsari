@@ -18,6 +18,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PpdbPublicController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\TeacherController;
@@ -143,6 +144,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
     Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
     Route::post('settings/test-whatsapp', [SettingController::class, 'testWhatsApp'])->name('settings.test-whatsapp');
+
+    // Pengaturan Akun & Keamanan Admin (Email & Password)
+    Route::get('akun', [AccountController::class, 'edit'])->name('account.edit');
+    Route::put('akun/profil', [AccountController::class, 'updateProfile'])->name('account.profile.update');
+    Route::put('akun/password', [AccountController::class, 'updatePassword'])->name('account.password.update');
 
     // PPDB
     Route::prefix('ppdb')->name('ppdb.')->group(function () {

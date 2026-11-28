@@ -172,6 +172,12 @@
                     <span class="flex-1">Pengaturan Sekolah</span>
                 </a>
 
+                <!-- 8. Akun & Password Admin -->
+                <a href="{{ route('admin.account.edit') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold {{ request()->routeIs('admin.account.*') ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                    <i class="fa-solid fa-user-shield w-5 text-center text-sm text-slate-400 group-hover:text-blue-600 transition"></i>
+                    <span class="flex-1">Akun &amp; Password</span>
+                </a>
+
                 <!-- Divider Ringan -->
                 <div class="pt-3 my-2 border-t border-slate-100"></div>
 
@@ -208,7 +214,7 @@
                         <p class="text-slate-400 text-[10px] font-medium capitalize mt-0.5 truncate">{{ $user?->role ?? 'Operator' }}</p>
                     </div>
                     <div class="flex items-center gap-1">
-                        <a href="{{ route('profile.edit') }}" class="h-7 w-7 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 flex items-center justify-center transition" title="Profil Akun">
+                        <a href="{{ route('admin.account.edit') }}" class="h-7 w-7 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 flex items-center justify-center transition" title="Akun &amp; Password">
                             <i class="fas fa-user-gear text-xs"></i>
                         </a>
                         <button type="button" @click="logoutModalOpen = true" class="h-7 w-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition" title="Keluar">
@@ -330,8 +336,8 @@
                                 </span>
                             </div>
                             <div class="py-1">
-                                <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600 transition">
-                                    <i class="fas fa-user-circle text-slate-400 w-4"></i> Profil Pengguna
+                                <a href="{{ route('admin.account.edit') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600 transition">
+                                    <i class="fas fa-user-shield text-slate-400 w-4"></i> Akun &amp; Password
                                 </a>
                                 <a href="{{ route('admin.settings.index') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600 transition">
                                     <i class="fas fa-sliders text-slate-400 w-4"></i> Pengaturan Sekolah

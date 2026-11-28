@@ -71,7 +71,7 @@
     @endphp
     @include('partials.page-loader')
 
-    <!-- Apple-Style Minimalist 44px Frosted Glass Navbar -->
+    <!-- Apple-Style Minimalist 52px Frosted Glass Navbar -->
     <header id="main-header"
             x-data="{
                 activeMenu: null,
@@ -105,24 +105,24 @@
             @click.outside="activeMenu = null; searchOpen = false"
             class="fixed top-0 inset-x-0 z-50">
 
-        <!-- Main 44px Translucent Bar -->
+        <!-- Main 52px Translucent Bar -->
         <div id="main-header-bar"
              class="relative z-20 bg-white/80 border-b border-slate-200/70 transition-colors duration-200"
              style="-webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="flex items-center justify-between h-[44px]">
+                <div class="flex items-center justify-between h-[52px]">
 
-                    <!-- Left: Small 28px School Logo Only -->
+                    <!-- Left: Clean 36px School Logo Only -->
                     <a href="{{ route('home') }}"
                        aria-label="{{ $siteProfile->name }} - Beranda"
                        title="{{ $siteProfile->name }}"
-                       class="flex items-center flex-shrink-0">
+                       class="group flex items-center flex-shrink-0">
                         @if($siteProfile->logo)
                             <img src="{{ asset('storage/' . $siteProfile->logo) }}"
                                  alt="{{ $siteProfile->name }}"
-                                 class="h-7 w-7 rounded-md object-cover">
+                                 class="h-9 w-9 rounded-lg object-contain transition-transform duration-200 group-hover:scale-105">
                         @else
-                            <span class="h-7 w-7 rounded-md bg-[#0B2A5B] text-[#FFC21A] flex items-center justify-center text-xs">
+                            <span class="h-9 w-9 rounded-lg bg-[#0B2A5B] text-[#FFC21A] flex items-center justify-center text-sm shadow-sm transition-transform duration-200 group-hover:scale-105">
                                 <i class="fas fa-school"></i>
                             </span>
                         @endif
@@ -204,7 +204,7 @@
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
              @click="closeAll()"
-             class="hidden lg:block fixed inset-0 top-[44px] bg-[#0B2A5B]/20 backdrop-blur-[2px] z-10"></div>
+             class="hidden lg:block fixed inset-0 top-[52px] bg-[#0B2A5B]/20 backdrop-blur-[2px] z-10"></div>
 
         <!-- Full-Width Apple-Style Dropdown Panel (Desktop) -->
         <div x-show="activeMenu !== null"
@@ -215,7 +215,7 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100 translate-y-0"
              x-transition:leave-end="opacity-0 -translate-y-1"
-             class="hidden lg:block fixed left-0 right-0 top-[44px] z-20 bg-white/95 border-b border-blue-100 shadow-[0_18px_40px_-14px_rgba(11,42,91,0.16)]"
+             class="hidden lg:block fixed left-0 right-0 top-[52px] z-20 bg-white/95 border-b border-blue-100 shadow-[0_18px_40px_-14px_rgba(11,42,91,0.16)]"
              style="-webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);">
             <div class="max-w-5xl mx-auto px-6 py-8">
 
@@ -281,9 +281,10 @@
                         </ul>
                     </div>
                     <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">Akses Internal</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">Layanan Sekolah</p>
                         <ul class="space-y-2.5">
-                            <li><a href="{{ route('login') }}" class="text-[14px] font-medium text-[#1E56B8] hover:text-[#0B2A5B] transition-colors">Portal Guru &amp; Admin</a></li>
+                            <li><a href="{{ route('public.ppdb.landing') }}" class="text-[14px] font-medium text-[#1E56B8] hover:text-[#0B2A5B] transition-colors">PPDB Online</a></li>
+                            <li><a href="{{ route('public.contact.index') }}" class="text-[14px] font-medium text-[#1E56B8] hover:text-[#0B2A5B] transition-colors">Kontak &amp; Layanan</a></li>
                         </ul>
                     </div>
                     <div class="bg-[#EEF4FF] rounded-xl p-4 border border-blue-100">
@@ -304,7 +305,7 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100 translate-y-0"
              x-transition:leave-end="opacity-0 -translate-y-1"
-             class="fixed left-0 right-0 top-[44px] z-20 bg-white/95 border-b border-blue-100 shadow-[0_18px_40px_-14px_rgba(11,42,91,0.16)]"
+             class="fixed left-0 right-0 top-[52px] z-20 bg-white/95 border-b border-blue-100 shadow-[0_18px_40px_-14px_rgba(11,42,91,0.16)]"
              style="-webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
                 <form action="{{ route('public.articles.index') }}" method="GET" class="flex items-center gap-3 border-b border-blue-100 pb-3">
@@ -341,7 +342,7 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="lg:hidden fixed inset-0 top-[44px] z-30 bg-white/95 overflow-y-auto px-6 py-8"
+             class="lg:hidden fixed inset-0 top-[52px] z-30 bg-white/95 overflow-y-auto px-6 py-8"
              style="-webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);">
             <nav class="space-y-4 max-w-md" aria-label="Menu Mobile">
                 <a href="{{ route('home') }}" @click="mobileOpen = false" class="block font-round text-2xl font-bold text-[#0B2A5B]">
@@ -394,9 +395,6 @@
                 <div class="pt-6 border-t border-blue-100 space-y-3">
                     <a href="{{ route('public.ppdb.landing') }}" @click="mobileOpen = false" class="w-full flex items-center justify-center bg-[#FFC21A] text-[#0B2A5B] py-3 px-5 rounded-full font-bold text-base">
                         {{ $isPpdbGlobalActive ? 'PPDB Online (Dibuka)' : 'Informasi PPDB' }}
-                    </a>
-                    <a href="{{ route('login') }}" @click="mobileOpen = false" class="w-full flex items-center justify-center border border-[#1E56B8] text-[#1E56B8] py-2.5 px-5 rounded-full font-semibold text-sm">
-                        Portal Guru &amp; Admin
                     </a>
                 </div>
             </nav>
@@ -489,12 +487,12 @@
                 
                 <!-- Col 1: Identity & Credentials -->
                 <div class="lg:col-span-5">
-                    <div class="flex items-center gap-3.5 mb-4">
+                    <div class="flex items-center gap-4 mb-4">
                         @if($siteProfile->logo)
-                            <img src="{{ asset('storage/' . $siteProfile->logo) }}" alt="Logo {{ $siteProfile->name }}" class="h-12 w-12 rounded-xl object-cover border border-white/20">
+                            <img src="{{ asset('storage/' . $siteProfile->logo) }}" alt="Logo {{ $siteProfile->name }}" class="h-14 w-14 rounded-xl object-contain bg-white/95 p-1 border border-white/20 shadow-sm flex-shrink-0">
                         @else
-                            <div class="h-12 w-12 rounded-xl bg-[#1E56B8] flex items-center justify-center text-[#FFC21A] border border-white/20">
-                                <i class="fas fa-school text-xl"></i>
+                            <div class="h-14 w-14 rounded-xl bg-[#1E56B8] flex items-center justify-center text-[#FFC21A] border border-white/20 flex-shrink-0">
+                                <i class="fas fa-school text-2xl"></i>
                             </div>
                         @endif
                         <div>
@@ -592,8 +590,6 @@
                 <p>&copy; {{ date('Y') }} {{ $siteProfile->name }}. Seluruh Hak Cipta Dilindungi.</p>
                 <div class="flex items-center gap-4">
                     <a href="{{ route('public.contact.index') }}" class="hover:text-white transition-colors">Bantuan &amp; Pengaduan</a>
-                    <span class="text-blue-400/50">•</span>
-                    <a href="{{ route('login') }}" class="hover:text-white transition-colors">Portal Guru &amp; Staf</a>
                 </div>
             </div>
         </div>
