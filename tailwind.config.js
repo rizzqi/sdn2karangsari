@@ -12,7 +12,9 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+                round: ['"Fredoka"', '"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+                serif: ['"Fredoka"', '"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
             },
         },
     },

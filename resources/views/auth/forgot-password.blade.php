@@ -3,58 +3,45 @@
         $profile = \App\Models\SchoolProfile::instance();
     @endphp
 
-    <div class="min-h-screen flex items-center justify-center p-6 bg-slate-950 relative overflow-hidden">
-        <!-- Glows -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-white/10 p-8 sm:p-10 rounded-3xl shadow-2xl relative z-10">
+    <div class="min-h-screen flex items-center justify-center p-6 bg-[#EEF4FF]">
+        <div class="w-full max-w-md bg-white border border-blue-100 p-8 rounded-2xl shadow-[0_18px_40px_-14px_rgba(11,42,91,0.14)]">
             
-            <div class="text-center mb-8">
-                <a href="{{ route('login') }}" class="inline-flex justify-center mb-4">
+            <div class="text-center mb-6">
+                <a href="{{ route('login') }}" class="inline-flex justify-center mb-3">
                     @if($profile->logo)
-                        <img src="{{ asset('storage/' . $profile->logo) }}" alt="{{ $profile->name }}" class="h-16 w-16 rounded-2xl object-cover shadow-xl shadow-sky-500/20 border-2 border-white/20">
+                        <img src="{{ asset('storage/' . $profile->logo) }}" alt="{{ $profile->name }}" class="h-14 w-14 rounded-lg object-cover border border-blue-100">
                     @else
-                        <div class="h-16 w-16 bg-gradient-to-br from-sky-500 to-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-xl shadow-sky-500/20 border-2 border-white/20">
+                        <div class="h-14 w-14 bg-[#0B2A5B] rounded-lg flex items-center justify-center text-[#FFC21A] text-xl">
                             <i class="fas fa-key"></i>
                         </div>
                     @endif
                 </a>
-                <h2 class="text-2xl font-black text-white">Lupa Kata Sandi?</h2>
-                <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
-                    Masukkan alamat email yang terdaftar. Kami akan mengirimkan tautan untuk mereset kata sandi Anda.
+                <h2 class="font-serif text-2xl font-bold text-[#0B2A5B]">Lupa Kata Sandi?</h2>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                    Masukkan alamat email yang terdaftar untuk menerima tautan pengaturan ulang kata sandi.
                 </p>
             </div>
 
-            <!-- Session Status -->
             <x-auth-session-status class="mb-5" :status="session('status')" />
 
-            <form method="POST" action="{{ route('password.email') }}" class="space-y-5">
+            <form method="POST" action="{{ route('password.email') }}" class="space-y-4">
                 @csrf
 
-                <!-- Email Address -->
                 <div>
-                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">
                         Alamat Email
                     </label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                            <i class="fas fa-envelope text-xs"></i>
-                        </div>
-                        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="admin@sekolah.sch.id" class="w-full pl-10 pr-4 py-3.5 rounded-2xl border border-white/10 bg-slate-800/80 text-white text-sm focus:border-sky-500 focus:bg-slate-800 focus:ring-4 focus:ring-sky-500/20 transition-all placeholder-slate-500">
-                    </div>
-                    <x-input-error :messages="$errors->get('email')" class="mt-2 text-xs" />
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="admin@sekolah.sch.id" class="w-full px-3.5 py-2.5 rounded-lg border border-blue-200 bg-white text-slate-900 text-sm focus:border-[#1E56B8] focus:ring-2 focus:ring-[#1E56B8]/15 placeholder-slate-400">
+                    <x-input-error :messages="$errors->get('email')" class="mt-1.5 text-xs" />
                 </div>
 
-                <!-- Submit Button -->
-                <button type="submit" class="btn-shine w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white py-4 rounded-2xl font-black text-sm shadow-xl shadow-sky-500/20 hover:shadow-sky-500/40 hover:scale-[1.02] transition-all">
-                    <i class="fas fa-paper-plane text-xs"></i>
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-[#0B2A5B] hover:bg-[#082047] text-white py-2.5 rounded-lg font-semibold text-sm transition-colors">
                     <span>Kirim Tautan Reset Sandi</span>
                 </button>
             </form>
 
-            <div class="mt-8 pt-6 border-t border-white/10 text-center">
-                <a href="{{ route('login') }}" class="text-xs font-bold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5 transition">
+            <div class="mt-6 pt-5 border-t border-blue-100 text-center">
+                <a href="{{ route('login') }}" class="text-xs font-semibold text-[#1E56B8] hover:text-[#0B2A5B] inline-flex items-center gap-1.5 transition-colors">
                     <i class="fas fa-arrow-left text-[10px]"></i>
                     <span>Kembali ke Halaman Masuk</span>
                 </a>
@@ -63,4 +50,3 @@
         </div>
     </div>
 </x-guest-layout>
-

@@ -3,120 +3,61 @@
 @section('title', 'Transparansi Keuangan Sekolah - SDN 2 Karangsari')
 
 @section('content')
-<!-- ===== HERO BANNER ===== -->
-<div class="animated-bg text-white py-20 relative overflow-hidden">
-    <div class="float-shape"></div>
-    <div class="float-shape"></div>
-    <div class="float-shape"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        @include('partials.hero-breadcrumb', ['items' => [
-            ['label' => 'Profil', 'url' => route('public.profile')],
-            ['label' => 'Transparansi Keuangan'],
-        ]])
-        <div data-aos="fade-up">
-            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider mb-6 text-emerald-300">
-                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Tata Kelola Bersih & Akuntabel
+<x-page-header
+    title="Transparansi Keuangan"
+    eyebrow="Tata Kelola Bersih &amp; Akuntabel"
+    subtitle="Publikasi resmi rencana anggaran, realisasi penyerapan dana BOSP (BOS), dan komitmen tata kelola keuangan yang terbuka di SDN 2 Karangsari."
+    :breadcrumbs="[
+        ['label' => 'Profil', 'url' => route('public.profile')],
+        ['label' => 'Transparansi Keuangan'],
+    ]"
+/>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+
+    <!-- KPI Highlights (Serif Navy + Garis Kuning Pendek) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-9">
+        <div class="bg-white rounded-xl border border-blue-100 p-5">
+            <span class="block w-7 h-1 bg-[#FFC21A] rounded-full mb-2.5"></span>
+            <div class="font-serif text-xl sm:text-2xl font-bold text-[#0B2A5B] leading-tight">
+                Rp {{ number_format($totalBudgetYear, 0, ',', '.') }}
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white">
-                Transparansi Keuangan
-            </h1>
-            <p class="text-slate-300 mt-4 text-base sm:text-lg max-w-2xl leading-relaxed">
-                Publikasi resmi rencana anggaran, realisasi penyerapan dana BOSP (BOS), dan komitmen tata kelola keuangan yang terbuka serta akuntabel di SDN 2 Karangsari.
-            </p>
+            <span class="text-xs text-slate-600 block mt-1">Pagu TA {{ $statYear }}</span>
+        </div>
+
+        <div class="bg-white rounded-xl border border-blue-100 p-5">
+            <span class="block w-7 h-1 bg-[#FFC21A] rounded-full mb-2.5"></span>
+            <div class="font-serif text-xl sm:text-2xl font-bold text-[#0B2A5B] leading-tight">
+                {{ $absorptionRate }}%
+            </div>
+            <span class="text-xs text-slate-600 block mt-1">Realisasi Serapan</span>
+        </div>
+
+        <div class="bg-white rounded-xl border border-blue-100 p-5">
+            <span class="block w-7 h-1 bg-[#FFC21A] rounded-full mb-2.5"></span>
+            <div class="font-serif text-xl sm:text-2xl font-bold text-[#0B2A5B] leading-tight">
+                Sinkron 100%
+            </div>
+            <span class="text-xs text-slate-600 block mt-1">Sistem ARKAS</span>
+        </div>
+
+        <div class="bg-white rounded-xl border border-blue-100 p-5">
+            <span class="block w-7 h-1 bg-[#FFC21A] rounded-full mb-2.5"></span>
+            <div class="font-serif text-xl sm:text-2xl font-bold text-[#0B2A5B] leading-tight">
+                100% Gratis
+            </div>
+            <span class="text-xs text-slate-600 block mt-1">Biaya Pendidikan</span>
         </div>
     </div>
-</div>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-
-    <!-- KPI & Accountability Highlights (Clean, Uniform, 4 Columns) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12" data-aos="fade-up">
-        
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition card-hover flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pagu Anggaran {{ $statYear }}</span>
-                    <div class="h-10 w-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-sm font-bold shadow-2xs">
-                        <i class="fas fa-wallet"></i>
-                    </div>
-                </div>
-                <div class="text-2xl font-mono font-black text-slate-900 leading-tight">
-                    Rp {{ number_format($totalBudgetYear, 0, ',', '.') }}
-                </div>
-            </div>
-            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
-                <i class="fas fa-check-circle text-sky-500 text-[11px]"></i>
-                <span>Alokasi resmi tercatat</span>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition card-hover flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Realisasi Serapan</span>
-                    <div class="h-10 w-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm font-bold shadow-2xs">
-                        <i class="fas fa-chart-pie"></i>
-                    </div>
-                </div>
-                <div class="text-2xl font-mono font-black text-emerald-600 leading-tight">
-                    {{ $absorptionRate }}%
-                </div>
-            </div>
-            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
-                <i class="fas fa-arrow-trend-up text-emerald-500 text-[11px]"></i>
-                <span class="truncate">Rp {{ number_format($totalSpentYear, 0, ',', '.') }} teralokasi</span>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition card-hover flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Status Sistem ARKAS</span>
-                    <div class="h-10 w-10 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-sm font-bold shadow-2xs">
-                        <i class="fas fa-check-double"></i>
-                    </div>
-                </div>
-                <div class="text-2xl font-black text-teal-700 leading-tight">
-                    Sinkron 100%
-                </div>
-            </div>
-            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-400">
-                <i class="fas fa-shield-check text-teal-500 text-[11px]"></i>
-                <span>Markas Kemendikbud</span>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition card-hover flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Biaya Pendidikan</span>
-                    <div class="h-10 w-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm font-bold shadow-2xs">
-                        <i class="fas fa-shield-heart"></i>
-                    </div>
-                </div>
-                <div class="text-2xl font-black text-slate-900 leading-tight">
-                    100% Gratis
-                </div>
-            </div>
-            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs text-amber-700 font-medium">
-                <i class="fas fa-ban text-amber-500 text-[11px]"></i>
-                <span>Bebas SPP & Pungli</span>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Filter & Toolbar (Refined Layout) -->
-    <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 mb-10 shadow-xs" data-aos="fade-up">
+    <!-- Filter & Toolbar -->
+    <div class="bg-white rounded-xl border border-blue-100 p-4 sm:p-5 mb-9">
         <form method="GET" action="{{ route('public.finances.index') }}" class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             
             <div class="flex flex-wrap items-center gap-3">
-                <!-- Year Select -->
-                <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-2xl">
-                    <i class="far fa-calendar-alt text-slate-400 text-xs"></i>
-                    <span class="text-xs font-bold text-slate-500">Tahun:</span>
-                    <select name="year" onchange="this.form.submit()" class="bg-transparent text-xs font-bold text-slate-800 border-0 p-0 pr-6 focus:ring-0 cursor-pointer">
+                <div class="flex items-center gap-2 bg-[#EEF4FF] border border-blue-100 px-3 py-1.5 rounded-lg">
+                    <span class="text-xs font-semibold text-[#1E56B8]">Tahun:</span>
+                    <select name="year" onchange="this.form.submit()" class="bg-transparent text-xs font-bold text-[#0B2A5B] border-0 p-0 pr-6 focus:ring-0 cursor-pointer">
                         <option value="Semua">Semua Tahun</option>
                         @foreach($years as $yr)
                             <option value="{{ $yr }}" {{ request('year', $statYear) == $yr ? 'selected' : '' }}>TA {{ $yr }}</option>
@@ -124,11 +65,9 @@
                     </select>
                 </div>
 
-                <!-- Category Select -->
-                <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-2xl">
-                    <i class="fas fa-layer-group text-slate-400 text-xs"></i>
-                    <span class="text-xs font-bold text-slate-500">Kategori:</span>
-                    <select name="category" onchange="this.form.submit()" class="bg-transparent text-xs font-bold text-slate-800 border-0 p-0 pr-6 focus:ring-0 cursor-pointer">
+                <div class="flex items-center gap-2 bg-[#EEF4FF] border border-blue-100 px-3 py-1.5 rounded-lg">
+                    <span class="text-xs font-semibold text-[#1E56B8]">Kategori:</span>
+                    <select name="category" onchange="this.form.submit()" class="bg-transparent text-xs font-bold text-[#0B2A5B] border-0 p-0 pr-6 focus:ring-0 cursor-pointer">
                         <option value="Semua">Semua Kategori</option>
                         @foreach($categories as $cat)
                             <option value="{{ $cat }}" {{ request('category') === $cat ? 'selected' : '' }}>{{ $cat }}</option>
@@ -138,13 +77,13 @@
             </div>
 
             <div class="flex items-center justify-between md:justify-end gap-3">
-                <span class="text-xs text-slate-400 font-medium">
+                <span class="text-xs text-slate-500 font-medium">
                     Total <strong>{{ $finances->total() }}</strong> Dokumen
                 </span>
 
                 @if(request('year') || request('category'))
-                    <a href="{{ route('public.finances.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">
-                        <i class="fas fa-rotate-left text-[10px]"></i> Reset Filter
+                    <a href="{{ route('public.finances.index') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EEF4FF] hover:bg-blue-100 text-[#0B2A5B] text-xs font-semibold transition-colors">
+                        <i class="fas fa-rotate-left text-[10px]"></i> Reset
                     </a>
                 @endif
             </div>
@@ -152,115 +91,106 @@
         </form>
     </div>
 
-    <!-- Financial Reports List (Structured Card Design) -->
-    <div class="space-y-6 mb-20">
-        <div class="flex items-center justify-between mb-2">
-            <div>
-                <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Dokumen Laporan & Realisasi</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Rincian pertanggungjawaban penyerapan dana operasional sekolah yang telah dipublikasikan</p>
-            </div>
+    <!-- Financial Reports List -->
+    <div class="space-y-6 mb-16">
+        <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#0B2A5B]">Dokumen Laporan &amp; Realisasi</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Rincian pertanggungjawaban penyerapan dana operasional sekolah yang telah dipublikasikan.</p>
         </div>
 
         @if($finances->count())
-            <div class="grid grid-cols-1 gap-6">
-                @foreach($finances as $i => $finance)
-                    <div class="card-hover bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs hover:shadow-md transition" data-aos="fade-up" data-aos-delay="{{ $i * 60 }}">
+            <div class="grid grid-cols-1 gap-5">
+                @foreach($finances as $finance)
+                    <div class="card-hover bg-white rounded-xl border border-blue-100 p-5 sm:p-7">
                         
-                        <!-- Top Row: Badges & Absorption Tag -->
                         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="px-2.5 py-0.5 rounded-full font-semibold bg-[#EEF4FF] text-[#1E56B8] border border-blue-100">
                                     {{ $finance->category }}
                                 </span>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
+                                <span class="px-2.5 py-0.5 rounded-full font-semibold bg-slate-100 text-[#0B2A5B]">
                                     TA {{ $finance->fiscal_year }}
                                 </span>
                                 @if($finance->period)
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-100">
-                                        <i class="far fa-calendar-alt text-[10px]"></i> {{ $finance->period }}
-                                    </span>
+                                    <span class="text-slate-500">{{ $finance->period }}</span>
                                 @endif
                                 @if($finance->file_url)
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/80" title="Format PDF Resmi (Hanya Lihat)">
-                                        <i class="fas fa-file-pdf text-emerald-600"></i> PDF
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFF9E6] text-[#0B2A5B] border border-[#F3DF99]">
+                                        <i class="fas fa-file-pdf text-[#1E56B8]"></i> PDF
                                     </span>
                                 @endif
                             </div>
 
                             @if($finance->total_budget)
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs font-bold text-slate-400">Serapan:</span>
-                                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-black {{ $finance->percentage_spent >= 90 ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white' }} shadow-2xs">
+                                <div class="flex items-center gap-2 text-xs">
+                                    <span class="font-semibold text-slate-500">Serapan:</span>
+                                    <span class="px-2.5 py-0.5 rounded-full font-mono font-bold {{ $finance->percentage_spent >= 90 ? 'bg-[#0B2A5B] text-white' : 'bg-[#FFC21A] text-[#0B2A5B]' }}">
                                         {{ $finance->percentage_spent }}%
                                     </span>
                                 </div>
                             @endif
                         </div>
 
-                        <!-- Middle: Title & Description -->
                         <div class="mb-5">
-                            <h3 class="text-lg sm:text-xl font-black text-slate-900 hover:text-sky-600 transition leading-snug">
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-[#0B2A5B] hover:text-[#1E56B8] transition-colors leading-snug">
                                 <a href="{{ route('public.finances.show', $finance->slug) }}">
                                     {{ $finance->title }}
                                 </a>
                             </h3>
                             @if($finance->description)
-                                <p class="text-slate-500 text-xs sm:text-sm mt-2 leading-relaxed line-clamp-2">
+                                <p class="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed line-clamp-2">
                                     {{ $finance->description }}
                                 </p>
                             @endif
                         </div>
 
-                        <!-- 3-Column Financial Metrics Bar (If budget specified) -->
                         @if($finance->total_budget)
-                            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-100 mb-5">
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3.5">
+                            <div class="p-4 rounded-xl bg-[#EEF4FF]/65 border border-blue-100 mb-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3">
                                     <div>
-                                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Pagu Anggaran</span>
-                                        <span class="text-base sm:text-lg font-mono font-black text-slate-900 block mt-0.5">
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#1E56B8] block">Pagu Anggaran</span>
+                                        <span class="font-serif text-base font-bold text-[#0B2A5B] block mt-0.5">
                                             Rp {{ number_format($finance->total_budget, 0, ',', '.') }}
                                         </span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">Realisasi Belanja</span>
-                                        <span class="text-base sm:text-lg font-mono font-black text-emerald-700 block mt-0.5">
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#1E56B8] block">Realisasi Belanja</span>
+                                        <span class="font-serif text-base font-bold text-[#0B2A5B] block mt-0.5">
                                             Rp {{ number_format($finance->total_spent, 0, ',', '.') }}
                                         </span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Sisa Saldo Kas</span>
-                                        <span class="text-base sm:text-lg font-mono font-black text-slate-700 block mt-0.5">
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Sisa Saldo Kas</span>
+                                        <span class="font-serif text-base font-bold text-[#0B2A5B] block mt-0.5">
                                             Rp {{ number_format($finance->remaining_budget, 0, ',', '.') }}
                                         </span>
                                     </div>
                                 </div>
 
-                                <!-- Sleek Progress Bar -->
-                                <div class="pt-2 border-t border-slate-200/60">
-                                    <div class="w-full bg-slate-200/80 rounded-full h-2 overflow-hidden">
-                                        <div class="bg-gradient-to-r from-sky-500 via-emerald-500 to-teal-500 h-2 rounded-full transition-all duration-700" style="width: {{ $finance->percentage_spent }}%"></div>
+                                <div class="pt-2 border-t border-blue-100">
+                                    <div class="w-full bg-blue-100 rounded-full h-1.5 overflow-hidden">
+                                        <div class="bg-[#0B2A5B] h-1.5 rounded-full" style="width: {{ $finance->percentage_spent }}%"></div>
                                     </div>
                                 </div>
                             </div>
                         @endif
 
-                        <!-- Footer Actions: Left Indicator, Right Buttons -->
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-                            <div class="flex items-center gap-2 text-xs text-slate-400">
-                                <i class="fas fa-shield-halved text-emerald-500 text-xs"></i>
+                            <div class="flex items-center gap-2 text-xs text-slate-500">
+                                <i class="fas fa-shield-halved text-[#1E56B8] text-xs"></i>
                                 <span>Terverifikasi Sistem ARKAS Kemendikbudristek</span>
                             </div>
 
                             <div class="flex items-center gap-2.5">
                                 @if($finance->file_url)
-                                    <a href="{{ route('public.finances.show', $finance->slug) }}#pdf-viewer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 hover:text-emerald-900 text-xs font-bold transition border border-emerald-200/80" title="Buka &amp; Baca Dokumen PDF (Hanya Lihat)">
-                                        <i class="fas fa-eye text-emerald-600"></i>
+                                    <a href="{{ route('public.finances.show', $finance->slug) }}#pdf-viewer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-white hover:bg-[#EEF4FF] text-[#1E56B8] text-xs font-semibold transition-colors border border-[#1E56B8]">
+                                        <i class="fas fa-eye"></i>
                                         <span>Lihat PDF</span>
                                     </a>
                                 @endif
-                                <a href="{{ route('public.finances.show', $finance->slug) }}" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-xs">
+                                <a href="{{ route('public.finances.show', $finance->slug) }}" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#0B2A5B] hover:bg-[#082047] text-white text-xs font-semibold transition-colors">
                                     <span>Rincian Lengkap</span>
-                                    <i class="fas fa-arrow-right text-[10px]"></i>
+                                    <i class="fas fa-arrow-right text-[10px] text-[#FFC21A]"></i>
                                 </a>
                             </div>
                         </div>
@@ -268,19 +198,17 @@
                     </div>
                 @endforeach
 
-                <div class="mt-8">
+                <div class="mt-6">
                     {{ $finances->links() }}
                 </div>
             </div>
         @else
-            <div class="bg-white rounded-3xl p-16 text-center border border-slate-200/80 shadow-xs">
-                <div class="h-20 w-20 rounded-3xl bg-slate-100 text-slate-400 flex items-center justify-center text-3xl mx-auto mb-4">
-                    <i class="fas fa-file-invoice-dollar"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-800">Laporan Belum Tersedia</h3>
-                <p class="text-slate-400 text-sm mt-1">Belum ada laporan keuangan untuk kriteria tahun dan kategori yang dipilih.</p>
+            <div class="bg-white rounded-xl p-12 text-center border border-blue-100">
+                <i class="fas fa-file-invoice-dollar text-slate-300 text-3xl mb-3"></i>
+                <h3 class="font-serif text-lg font-bold text-[#0B2A5B]">Laporan Belum Tersedia</h3>
+                <p class="text-slate-500 text-sm mt-1">Belum ada laporan keuangan untuk kriteria tahun dan kategori yang dipilih.</p>
                 <div class="mt-4">
-                    <a href="{{ route('public.finances.index') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition">
+                    <a href="{{ route('public.finances.index') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B2A5B] text-white text-xs font-semibold hover:bg-[#082047] transition-colors">
                         <i class="fas fa-rotate-left"></i> Tampilkan Semua
                     </a>
                 </div>
@@ -288,166 +216,131 @@
         @endif
     </div>
 
-    <!-- ========================================================================= -->
-    <!-- SECTION PANDUAN: STANDAR KETERBUKAAN INFORMASI PUBLIK (MODERN & NEAT)     -->
-    <!-- ========================================================================= -->
-    <div class="bg-white rounded-3xl border border-slate-200/80 p-8 sm:p-12 shadow-xs" data-aos="fade-up">
-        
-        <!-- Header -->
-        <div class="text-center max-w-3xl mx-auto mb-12">
-            <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
-                <i class="fas fa-balance-scale"></i> Standar Regulasi & Transparansi
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+    <!-- Panduan Keterbukaan Informasi Publik -->
+    <div class="bg-white rounded-2xl border border-blue-100 p-6 sm:p-10">
+        <div class="max-w-3xl mb-8">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#1E56B8] mb-1.5">Standar Regulasi &amp; Transparansi</p>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#0B2A5B]">
                 Pedoman Keterbukaan Informasi Publik Keuangan Sekolah
             </h2>
-            <p class="text-slate-500 text-xs sm:text-sm mt-3 leading-relaxed">
+            <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
                 Pengelolaan dan publikasi informasi keuangan di SDN 2 Karangsari berpijak pada <strong>UU No. 14 Tahun 2008 (KIP)</strong>, 
                 <strong>UU No. 27 Tahun 2022 (Perlindungan Data Pribadi)</strong>, dan <strong>Petunjuk Teknis BOSP Kemendikbudristek</strong>.
             </p>
         </div>
 
-        <!-- 2 Clean Side-by-Side Comparison Cards -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-            <!-- Card 1: Boleh & Wajib Dipublikasikan -->
-            <div class="bg-slate-50/60 rounded-3xl border border-emerald-200/80 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="bg-[#EEF4FF]/65 rounded-xl border border-blue-100 p-6 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-emerald-100">
-                        <div class="h-10 w-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg flex-shrink-0 shadow-2xs">
-                            <i class="fas fa-check-circle"></i>
-                        </div>
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 block">Informasi Terbuka</span>
-                            <h3 class="text-base sm:text-lg font-black text-slate-900">Hal yang BOLEH & WAJIB Dipublikasikan</h3>
-                        </div>
+                    <div class="mb-5 pb-3 border-b border-blue-100">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#1E56B8] block">Informasi Terbuka</span>
+                        <h3 class="font-serif text-base font-bold text-[#0B2A5B]">Hal yang BOLEH &amp; WAJIB Dipublikasikan</h3>
                     </div>
 
-                    <ul class="space-y-4 text-xs sm:text-sm">
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-check"></i></span>
+                    <ul class="space-y-3.5 text-xs sm:text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check text-[#1E56B8] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Ringkasan RKAS / RAPBS Tahunan:</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Rencana pagu anggaran penerimaan sekolah (BOS Reguler, BOS Kinerja, BOSDA) serta alokasi per pos standar kegiatan sekolah.</p>
+                                <strong class="text-[#0B2A5B]">Ringkasan RKAS / RAPBS Tahunan:</strong>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Rencana pagu anggaran penerimaan sekolah (BOS Reguler, BOS Kinerja, BOSDA) serta alokasi per pos standar kegiatan sekolah.</p>
                             </div>
                         </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-check"></i></span>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check text-[#1E56B8] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Laporan Realisasi Penggunaan Dana BOS (Format K-7 Agregat):</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Rekapitulasi penyerapan per tahap dalam bentuk total komponen (buku, ATK, daya & jasa, pemeliharaan sarana prasarana).</p>
+                                <strong class="text-[#0B2A5B]">Laporan Realisasi Penggunaan Dana BOS (Format K-7 Agregat):</strong>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Rekapitulasi penyerapan per tahap dalam bentuk total komponen (buku, ATK, daya &amp; jasa, pemeliharaan sarana prasarana).</p>
                             </div>
                         </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-check"></i></span>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check text-[#1E56B8] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Rekapitulasi Sumbangan Suka Rela Komite & CSR:</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Nominal agregat sumbangan non-mengikat dari komite atau hibah CSR beserta peruntukan fisik barang/renovasinya.</p>
+                                <strong class="text-[#0B2A5B]">Rekapitulasi Sumbangan Suka Rela Komite &amp; CSR:</strong>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Nominal agregat sumbangan non-mengikat dari komite atau hibah CSR beserta peruntukan fisik barang/renovasinya.</p>
                             </div>
                         </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-check"></i></span>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check text-[#1E56B8] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Status Audit & Sinkronisasi Sistem ARKAS:</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Opini pemeriksaan Inspektorat Daerah/BPK dan bukti kepatuhan pelaporan digital di ARKAS Markas Kemendikbudristek.</p>
+                                <strong class="text-[#0B2A5B]">Status Audit &amp; Sinkronisasi Sistem ARKAS:</strong>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Opini pemeriksaan Inspektorat Daerah/BPK dan bukti kepatuhan pelaporan digital di ARKAS Kemendikbudristek.</p>
                             </div>
                         </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-check"></i></span>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check text-[#1E56B8] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Maklumat Bebas Biaya SPP (Anti-Pungli):</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Penegasan resmi bahwa sekolah tidak memungut uang gedung, SPP, atau iuran wajib lainnya sesuai amanat Wajib Belajar 9 Tahun.</p>
+                                <strong class="text-[#0B2A5B]">Maklumat Bebas Biaya SPP (Anti-Pungli):</strong>
+                                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Penegasan resmi bahwa sekolah tidak memungut uang gedung, SPP, atau iuran wajib lainnya sesuai amanat Wajib Belajar 9 Tahun.</p>
                             </div>
                         </li>
                     </ul>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-emerald-100/80 text-[11px] text-emerald-800 font-medium flex items-center gap-1.5">
-                    <i class="fas fa-circle-info"></i>
-                    <span>Tersedia untuk diakses oleh wali murid & publik secara terbuka.</span>
+                <div class="mt-5 pt-3 border-t border-blue-100 text-[11px] text-[#0B2A5B] font-medium">
+                    Tersedia untuk diakses oleh wali murid &amp; publik secara terbuka.
                 </div>
             </div>
 
-            <!-- Card 2: Dilarang Dipublikasikan -->
-            <div class="bg-slate-50/60 rounded-3xl border border-rose-200/80 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="bg-[#FFF9E6] rounded-xl border border-[#F3DF99] p-6 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-rose-100">
-                        <div class="h-10 w-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg flex-shrink-0 shadow-2xs">
-                            <i class="fas fa-ban"></i>
-                        </div>
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 block">Informasi Dikecualikan</span>
-                            <h3 class="text-base sm:text-lg font-black text-slate-900">Hal yang DILARANG Dipublikasikan</h3>
-                        </div>
+                    <div class="mb-5 pb-3 border-b border-[#F3DF99]">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#1E56B8] block">Informasi Dikecualikan</span>
+                        <h3 class="font-serif text-base font-bold text-[#0B2A5B]">Hal yang DILARANG Dipublikasikan</h3>
                     </div>
 
-                    <ul class="space-y-4 text-xs sm:text-sm">
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-times"></i></span>
+                    <ul class="space-y-3.5 text-xs sm:text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-lock text-[#0B2A5B] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Slip Gaji / Honor Personal Tiap Guru:</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Nominal pendapatan perorangan, NIK, dan nomor rekening guru/staf dilindungi UU Perlindungan Data Pribadi (cukup tampilkan pos belanja honor secara gelondongan).</p>
+                                <strong class="text-[#0B2A5B]">Slip Gaji / Honor Personal Tiap Guru:</strong>
+                                <p class="text-slate-700 text-xs mt-0.5 leading-relaxed">Nominal pendapatan perorangan, NIK, dan nomor rekening guru/staf dilindungi UU Perlindungan Data Pribadi.</p>
                             </div>
                         </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-times"></i></span>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-lock text-[#0B2A5B] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Data Rekening & Status Finansial Siswa Miskin (PIP):</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Nomor rekening SimPel siswa penerima bantuan Program Indonesia Pintar (PIP) dilarang dibuka untuk menjaga martabat anak dan mencegah perundungan.</p>
+                                <strong class="text-[#0B2A5B]">Data Rekening &amp; Status Finansial Siswa Miskin (PIP):</strong>
+                                <p class="text-slate-700 text-xs mt-0.5 leading-relaxed">Nomor rekening SimPel siswa penerima bantuan PIP dilarang dibuka untuk menjaga martabat anak.</p>
                             </div>
                         </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-times"></i></span>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-lock text-[#0B2A5B] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Kredensial & Keamanan Perbankan Giro Sekolah:</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Nomor PIN, kata sandi internet banking (CMS), token bendahara, dan spesimen tanda tangan cek kas sekolah.</p>
+                                <strong class="text-[#0B2A5B]">Kredensial &amp; Keamanan Perbankan Giro Sekolah:</strong>
+                                <p class="text-slate-700 text-xs mt-0.5 leading-relaxed">Nomor PIN, kata sandi internet banking (CMS), token bendahara, dan spesimen tanda tangan cek kas sekolah.</p>
                             </div>
                         </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-times"></i></span>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-lock text-[#0B2A5B] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Data Rahasia Perjanjian Rekanan Vendor:</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">KTP pribadi penyedia barang, nomor rekening pribadi toko, atau data rahasia penawaran harga rekanan yang tertutup.</p>
+                                <strong class="text-[#0B2A5B]">Data Rahasia Perjanjian Rekanan Vendor:</strong>
+                                <p class="text-slate-700 text-xs mt-0.5 leading-relaxed">KTP pribadi penyedia barang, nomor rekening pribadi toko, atau data rahasia penawaran harga rekanan.</p>
                             </div>
                         </li>
-
-                        <li class="flex items-start gap-3">
-                            <span class="h-5 w-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-2xs"><i class="fas fa-times"></i></span>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-lock text-[#0B2A5B] text-xs mt-1 flex-shrink-0"></i>
                             <div>
-                                <strong class="text-slate-900 font-bold">Laporan Pemeriksaan Khusus / Sengketa Berjalan:</strong>
-                                <p class="text-slate-500 text-xs mt-0.5 leading-relaxed">Dokumen audit investigasi internal yang belum berkekuatan hukum tetap demi menjaga asas praduga tak bersalah.</p>
+                                <strong class="text-[#0B2A5B]">Laporan Pemeriksaan Khusus / Sengketa Berjalan:</strong>
+                                <p class="text-slate-700 text-xs mt-0.5 leading-relaxed">Dokumen audit investigasi internal yang belum berkekuatan hukum tetap demi menjaga asas praduga tak bersalah.</p>
                             </div>
                         </li>
                     </ul>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-rose-100/80 text-[11px] text-rose-800 font-medium flex items-center gap-1.5">
-                    <i class="fas fa-shield-alt"></i>
-                    <span>Dilindungi UU No. 27/2022 tentang Perlindungan Data Pribadi (PDP).</span>
+                <div class="mt-5 pt-3 border-t border-[#F3DF99] text-[11px] text-[#0B2A5B] font-medium">
+                    Dilindungi UU No. 27/2022 tentang Perlindungan Data Pribadi (PDP).
                 </div>
             </div>
 
         </div>
 
-        <!-- PPID / Feedback Banner -->
-        <div class="mt-10 p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div class="flex items-center gap-3">
-                <div class="h-9 w-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-sm flex-shrink-0">
-                    <i class="fas fa-shield-halved"></i>
-                </div>
-                <div>
-                    <span class="font-bold text-slate-800 block">Pejabat Pengelola Informasi dan Dokumentasi (PPID)</span>
-                    <span class="text-slate-500">Masyarakat berhak mengajukan permohonan informasi publik secara resmi melalui sekolah.</span>
-                </div>
+        <div class="mt-8 p-5 rounded-xl bg-[#EEF4FF] border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div>
+                <span class="font-bold text-[#0B2A5B] block">Pejabat Pengelola Informasi dan Dokumentasi (PPID)</span>
+                <span class="text-slate-600">Masyarakat berhak mengajukan permohonan informasi publik secara resmi melalui sekolah.</span>
             </div>
-            <a href="{{ route('public.contact.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold transition border border-slate-200 shadow-2xs whitespace-nowrap">
+            <a href="{{ route('public.contact.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white hover:bg-blue-50 text-[#1E56B8] font-semibold transition-colors border border-[#1E56B8] whitespace-nowrap">
                 <span>Ajukan Permohonan Informasi</span>
                 <i class="fas fa-arrow-right text-[10px]"></i>
             </a>
