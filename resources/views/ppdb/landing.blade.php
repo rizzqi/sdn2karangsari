@@ -10,14 +10,14 @@
     :centered="true"
     :breadcrumbs="[['label' => 'PPDB Online']]"
 >
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-7">
         @if($currentWave)
-            <a href="{{ route('public.ppdb.register.show') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#FFC21A] hover:bg-[#f0b40e] text-[#0B2A5B] font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#d49b00] active:translate-y-0.5 text-sm transition-all">
+            <a href="{{ route('public.ppdb.register.show') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#FFC21A] hover:bg-[#f0b40e] text-[#0B2A5B] font-bold px-6 py-3.5 rounded-xl shadow-sm text-sm transition-colors">
                 <i class="fas fa-user-plus text-xs"></i>
                 <span>Daftar Sekarang</span>
             </a>
-            <a href="{{ route('public.ppdb.check-status') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#EEF4FF] border-2 border-[#1E56B8] text-[#1E56B8] font-semibold px-6 py-3 rounded-2xl text-sm transition-colors">
-                <i class="fas fa-search text-xs"></i>
+            <a href="{{ route('public.ppdb.check-status') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#EEF4FF]/70 border border-blue-200 text-[#0B2A5B] font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors">
+                <i class="fas fa-search text-xs text-[#1E56B8]"></i>
                 <span>Cek Status Pendaftaran</span>
             </a>
         @else

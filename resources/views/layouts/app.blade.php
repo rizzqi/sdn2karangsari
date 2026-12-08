@@ -24,11 +24,12 @@
         [x-cloak] { display: none !important; }
 
         .card-hover {
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
         }
         .card-hover:hover {
             border-color: #93C5FD;
             box-shadow: 0 14px 30px -12px rgba(11, 42, 91, 0.14);
+            transform: translateY(-2px);
         }
 
         .img-zoom { overflow: hidden; }
@@ -109,8 +110,8 @@
         <div id="main-header-bar"
              class="relative z-20 bg-white/80 border-b border-slate-200/70 transition-colors duration-200"
              style="-webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="flex items-center justify-between h-[52px]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-14 sm:h-[52px]">
 
                     <!-- Left: Clean 36px School Logo Only -->
                     <a href="{{ route('home') }}"
@@ -168,16 +169,16 @@
                     </nav>
 
                     <!-- Right: Search Icon + Small Yellow PPDB Pill (+ Mobile Hamburger) -->
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1.5 sm:gap-2.5">
                         <button type="button"
                                 @click="openSearch()"
                                 aria-label="Cari informasi"
-                                class="h-7 w-7 flex items-center justify-center text-slate-600 hover:text-[#0B2A5B] transition-colors cursor-pointer">
+                                class="h-9 w-9 sm:h-8 sm:w-8 rounded-full flex items-center justify-center text-slate-600 hover:text-[#0B2A5B] hover:bg-slate-100/80 transition-colors cursor-pointer">
                             <i class="fas fa-search text-[13px]"></i>
                         </button>
 
                         <a href="{{ route('public.ppdb.landing') }}"
-                           class="inline-flex items-center bg-[#FFC21A] hover:bg-[#f0b40e] text-[#0B2A5B] px-3 py-1 rounded-full text-[11px] font-bold leading-none transition-colors">
+                           class="inline-flex items-center bg-[#FFC21A] hover:bg-[#f0b40e] text-[#0B2A5B] px-3.5 py-1.5 rounded-full text-[11px] font-bold leading-none transition-colors shadow-sm">
                             {{ $isPpdbGlobalActive ? 'PPDB Online' : 'Info PPDB' }}
                         </a>
 
@@ -185,7 +186,7 @@
                                 @click="mobileOpen = !mobileOpen; searchOpen = false; activeMenu = null"
                                 :aria-expanded="mobileOpen"
                                 aria-label="Menu Navigasi"
-                                class="lg:hidden h-7 w-7 flex items-center justify-center text-[#0B2A5B] cursor-pointer">
+                                class="lg:hidden h-9 w-9 rounded-full flex items-center justify-center text-[#0B2A5B] hover:bg-slate-100/80 transition-colors cursor-pointer">
                             <i class="fas text-sm" :class="mobileOpen ? 'fa-times' : 'fa-bars'"></i>
                         </button>
                     </div>
@@ -305,9 +306,9 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100 translate-y-0"
              x-transition:leave-end="opacity-0 -translate-y-1"
-             class="fixed left-0 right-0 top-[52px] z-20 bg-white/95 border-b border-blue-100 shadow-[0_18px_40px_-14px_rgba(11,42,91,0.16)]"
+             class="fixed left-0 right-0 top-14 sm:top-[52px] z-20 bg-white/95 border-b border-blue-100 shadow-[0_18px_40px_-14px_rgba(11,42,91,0.16)]"
              style="-webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
                 <form action="{{ route('public.articles.index') }}" method="GET" class="flex items-center gap-3 border-b border-blue-100 pb-3">
                     <i class="fas fa-search text-[#1E56B8] text-base"></i>
                     <input x-ref="navSearchInput"
@@ -315,12 +316,12 @@
                            name="search"
                            placeholder="Cari berita, kegiatan, atau informasi sekolah..."
                            class="w-full bg-transparent border-0 text-base sm:text-xl font-medium text-[#0B2A5B] placeholder-slate-400 focus:ring-0 px-0">
-                    <button type="submit" class="px-4 py-1.5 rounded-full bg-[#0B2A5B] hover:bg-[#082047] text-white text-xs font-semibold flex-shrink-0 transition-colors">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#0B2A5B] hover:bg-[#082047] text-white text-xs font-semibold flex-shrink-0 transition-colors">
                         Cari
                     </button>
                 </form>
 
-                <div class="mt-5">
+                <div class="mt-4 sm:mt-5">
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Tautan Cepat</p>
                     <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#1E56B8]">
                         <a href="{{ route('public.ppdb.landing') }}" class="hover:text-[#0B2A5B]">PPDB Online</a>
@@ -333,7 +334,7 @@
             </div>
         </div>
 
-        <!-- Full-Screen Mobile Menu Overlay (Apple Style with Large Text) -->
+        <!-- Full-Screen Mobile Menu Overlay (Comfortable Touch Targets & Clean Hierarchy) -->
         <div x-show="mobileOpen"
              x-cloak
              x-transition:enter="transition ease-out duration-200"
@@ -342,60 +343,67 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="lg:hidden fixed inset-0 top-[52px] z-30 bg-white/95 overflow-y-auto px-6 py-8"
+             class="lg:hidden fixed inset-0 top-14 sm:top-[52px] z-30 bg-white/95 overflow-y-auto px-5 sm:px-6 pt-5 pb-12"
              style="-webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);">
-            <nav class="space-y-4 max-w-md" aria-label="Menu Mobile">
-                <a href="{{ route('home') }}" @click="mobileOpen = false" class="block font-round text-2xl font-bold text-[#0B2A5B]">
-                    Beranda
+            <nav class="max-w-md mx-auto divide-y divide-blue-100/80" aria-label="Menu Mobile">
+                <a href="{{ route('home') }}" @click="mobileOpen = false" class="flex items-center justify-between py-3.5 font-round text-xl font-bold text-[#0B2A5B]">
+                    <span>Beranda</span>
+                    @if(request()->routeIs('home'))
+                        <span class="h-2 w-2 rounded-full bg-[#FFC21A]"></span>
+                    @endif
                 </a>
 
-                <div>
-                    <button type="button" @click="mobileSub = mobileSub === 'profil' ? null : 'profil'" class="w-full flex items-center justify-between font-round text-2xl font-bold text-[#0B2A5B]">
+                <div class="py-1">
+                    <button type="button" @click="mobileSub = mobileSub === 'profil' ? null : 'profil'" class="w-full flex items-center justify-between py-3 font-round text-xl font-bold text-[#0B2A5B]">
                         <span>Profil &amp; Program</span>
-                        <i class="fas fa-chevron-down text-sm text-slate-400 transition-transform" :class="mobileSub === 'profil' ? 'rotate-180' : ''"></i>
+                        <i class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="mobileSub === 'profil' ? 'rotate-180 text-[#1E56B8]' : ''"></i>
                     </button>
-                    <div x-show="mobileSub === 'profil'" class="mt-2.5 pl-3 space-y-2 border-l-2 border-[#FFC21A]">
-                        <a href="{{ route('public.profile') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Profil &amp; Visi Misi</a>
-                        <a href="{{ route('public.programs.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Program Sekolah</a>
-                        <a href="{{ route('public.curriculums.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Kurikulum Merdeka</a>
-                        <a href="{{ route('public.extracurriculars.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Ekstrakurikuler</a>
-                        <a href="{{ route('public.facilities.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Sarana &amp; Fasilitas</a>
-                        <a href="{{ route('public.finances.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Transparansi Dana BOS</a>
-                        <a href="{{ route('public.legal.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Dokumen Legalitas</a>
+                    <div x-show="mobileSub === 'profil'" class="pb-3 pl-3.5 space-y-1 border-l-2 border-[#FFC21A] ml-1">
+                        <a href="{{ route('public.profile') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Profil &amp; Visi Misi</a>
+                        <a href="{{ route('public.programs.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Program Sekolah</a>
+                        <a href="{{ route('public.curriculums.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Kurikulum Merdeka</a>
+                        <a href="{{ route('public.extracurriculars.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Ekstrakurikuler</a>
+                        <a href="{{ route('public.facilities.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Sarana &amp; Fasilitas</a>
+                        <a href="{{ route('public.finances.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Transparansi Dana BOS</a>
+                        <a href="{{ route('public.legal.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Dokumen Legalitas</a>
                     </div>
                 </div>
 
-                <div>
-                    <button type="button" @click="mobileSub = mobileSub === 'informasi' ? null : 'informasi'" class="w-full flex items-center justify-between font-round text-2xl font-bold text-[#0B2A5B]">
+                <div class="py-1">
+                    <button type="button" @click="mobileSub = mobileSub === 'informasi' ? null : 'informasi'" class="w-full flex items-center justify-between py-3 font-round text-xl font-bold text-[#0B2A5B]">
                         <span>Informasi</span>
-                        <i class="fas fa-chevron-down text-sm text-slate-400 transition-transform" :class="mobileSub === 'informasi' ? 'rotate-180' : ''"></i>
+                        <i class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="mobileSub === 'informasi' ? 'rotate-180 text-[#1E56B8]' : ''"></i>
                     </button>
-                    <div x-show="mobileSub === 'informasi'" class="mt-2.5 pl-3 space-y-2 border-l-2 border-[#FFC21A]">
-                        <a href="{{ route('public.articles.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Berita &amp; Kegiatan</a>
-                        <a href="{{ route('public.announcements.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Pengumuman Resmi</a>
-                        <a href="{{ route('public.galleries.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Galeri Dokumentasi</a>
+                    <div x-show="mobileSub === 'informasi'" class="pb-3 pl-3.5 space-y-1 border-l-2 border-[#FFC21A] ml-1">
+                        <a href="{{ route('public.articles.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Berita &amp; Kegiatan</a>
+                        <a href="{{ route('public.announcements.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Pengumuman Resmi</a>
+                        <a href="{{ route('public.galleries.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Galeri Dokumentasi</a>
                     </div>
                 </div>
 
-                <div>
-                    <button type="button" @click="mobileSub = mobileSub === 'direktori' ? null : 'direktori'" class="w-full flex items-center justify-between font-round text-2xl font-bold text-[#0B2A5B]">
+                <div class="py-1">
+                    <button type="button" @click="mobileSub = mobileSub === 'direktori' ? null : 'direktori'" class="w-full flex items-center justify-between py-3 font-round text-xl font-bold text-[#0B2A5B]">
                         <span>Direktori</span>
-                        <i class="fas fa-chevron-down text-sm text-slate-400 transition-transform" :class="mobileSub === 'direktori' ? 'rotate-180' : ''"></i>
+                        <i class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="mobileSub === 'direktori' ? 'rotate-180 text-[#1E56B8]' : ''"></i>
                     </button>
-                    <div x-show="mobileSub === 'direktori'" class="mt-2.5 pl-3 space-y-2 border-l-2 border-[#FFC21A]">
-                        <a href="{{ route('public.teachers.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Guru &amp; Tenaga Pendidik</a>
-                        <a href="{{ route('public.students.index') }}" @click="mobileOpen = false" class="block text-base font-medium text-slate-700 hover:text-[#1E56B8]">Direktori Data Siswa</a>
+                    <div x-show="mobileSub === 'direktori'" class="pb-3 pl-3.5 space-y-1 border-l-2 border-[#FFC21A] ml-1">
+                        <a href="{{ route('public.teachers.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Guru &amp; Tenaga Pendidik</a>
+                        <a href="{{ route('public.students.index') }}" @click="mobileOpen = false" class="block py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#1E56B8]">Direktori Data Siswa</a>
                     </div>
                 </div>
 
-                <a href="{{ route('public.contact.index') }}" @click="mobileOpen = false" class="block font-round text-2xl font-bold text-[#0B2A5B]">
-                    Kontak
+                <a href="{{ route('public.contact.index') }}" @click="mobileOpen = false" class="flex items-center justify-between py-3.5 font-round text-xl font-bold text-[#0B2A5B]">
+                    <span>Kontak</span>
                 </a>
 
-                <div class="pt-6 border-t border-blue-100 space-y-3">
-                    <a href="{{ route('public.ppdb.landing') }}" @click="mobileOpen = false" class="w-full flex items-center justify-center bg-[#FFC21A] text-[#0B2A5B] py-3 px-5 rounded-full font-bold text-base">
-                        {{ $isPpdbGlobalActive ? 'PPDB Online (Dibuka)' : 'Informasi PPDB' }}
+                <div class="pt-5 space-y-3">
+                    <a href="{{ route('public.ppdb.landing') }}" @click="mobileOpen = false" class="w-full flex items-center justify-center gap-2 bg-[#FFC21A] hover:bg-[#f0b40e] text-[#0B2A5B] py-3.5 px-5 rounded-xl font-bold text-sm shadow-sm transition-colors">
+                        <span>{{ $isPpdbGlobalActive ? 'PPDB Online (Dibuka)' : 'Informasi PPDB' }}</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
                     </a>
+                    <p class="text-center text-xs text-slate-500">
+                        {{ $siteProfile->name }} • NPSN {{ $siteProfile->npsn ?? '20334567' }}
+                    </p>
                 </div>
             </nav>
         </div>
@@ -481,9 +489,9 @@
     </div>
 
     <!-- Official School Footer (Navy #0B2A5B + garis aksen Kuning #FFC21A) -->
-    <footer class="bg-[#0B2A5B] text-blue-100 pt-16 pb-10 border-t-4 border-[#FFC21A]">
+    <footer class="bg-[#0B2A5B] text-blue-100 pt-12 sm:pt-16 pb-8 sm:pb-10 border-t-4 border-[#FFC21A]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 sm:pb-12 border-b border-white/15">
                 
                 <!-- Col 1: Identity & Credentials -->
                 <div class="lg:col-span-5">
