@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 @section('title', 'Manajemen Galeri')
 @section('content')
+@include('admin.partials.content-tabs')
+
 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6">
     <div>
         <h3 class="text-xl font-black text-slate-900">Daftar Album Galeri</h3>

@@ -55,7 +55,7 @@
                         <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
                             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
                                 <h3 class="font-bold text-slate-800 text-sm">Sesuaikan Gambar Thumbnail</h3>
-                                <button @click="cancel()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
+                                <button type="button" @click="cancel()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
                             </div>
                             <div class="p-6 flex justify-center bg-slate-900/10">
                                 <img x-ref="cropImage" x-bind:src="cropSource" class="max-h-[50vh] max-w-full">
@@ -71,6 +71,7 @@
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Tanggal Publikasi</label>
                     <input type="datetime-local" name="published_at" value="{{ old('published_at', now()->format('Y-m-d\TH:i')) }}" class="w-full px-4 py-3 rounded-2xl border {{ $errors->has('published_at') ? 'border-red-500' : 'border-slate-200' }} bg-slate-50/50 text-sm focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/10 transition-all">
+                    <p class="text-[11px] text-slate-400 mt-1">Jika dikosongkan saat publikasi aktif, waktu sekarang akan digunakan otomatis.</p>
                     @error('published_at') <span class="text-red-500 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
                 </div>
 

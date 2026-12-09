@@ -2,6 +2,8 @@
 @section('title', 'Manajemen Pengumuman')
 @section('content')
 
+@include('admin.partials.content-tabs')
+
 <!-- Header Section -->
 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6">
     <div>

@@ -5,7 +5,7 @@
 @section('content')
 <x-page-header
     title="Berita Sekolah"
-    eyebrow="Warta &amp; Artikel"
+    eyebrow="Warta & Artikel"
     subtitle="Informasi aktual mengenai agenda, kegiatan belajar, serta prestasi peserta didik di SDN 2 Karangsari."
     :breadcrumbs="[
         ['label' => 'Informasi'],
